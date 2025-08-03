@@ -1,0 +1,41 @@
+{
+  "name": "chrome_plugin_QA", // 必须
+  "version": "1.0", // 必须
+  "manifest_version": 3, // 必须
+  "description": "ai Q&A",
+  "permissions": [
+    "activeTab", // 获取当前标签
+    "scripting", // 注入脚本
+    "storage", // 本地存储
+    "contextMenus"       // 右键菜单权限
+  ],
+  "host_permissions": [
+    "https://your-translation-api.com/*"  // 允许向你的服务器发请求
+  ],
+  "icons": { // 推荐png，不能用svg
+    "16": "images/icon-16.png", // 	扩展程序页面和上下文菜单中的图标。
+    "32": "images/icon-32.png", //	Windows 计算机通常需要此大小。
+    "48": "images/icon-48.png", // 显示在“扩展程序”页面上。
+    "128": "images/icon-128.png" // 会在安装过程中和 Chrome 应用商店中显示。
+  },
+  "minimum_chrome_version": "102",
+  "action": { // 右上角弹出主界面
+//    "default_popup": "popup/index.html", // 弹出页面，如果设置，background.js中的chrome.action.onClicked.addListener，事件监听将会被覆盖
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png",
+      "48": "images/icon-48.png",
+      "128": "images/icon-128.png"
+    }
+  },
+  "content_scripts": [ // 网页中注入脚本
+    {
+      "js": ["scripts/content.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  }
+}
